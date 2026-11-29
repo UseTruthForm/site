@@ -82,16 +82,16 @@
 
         <h2 id="install">Install</h2>
         <p>TruthForm is one binary with nothing else to install. It comes as an archive per platform: Linux, macOS and Windows, each for amd64 and arm64, in two editions. That is 12 archives (zip for Windows, tar.gz for the rest) and a <code>SHA256SUMS</code> file to check them against.</p>
-        <p>Download the archive for your platform and <code>SHA256SUMS</code> from the <a href="https://github.com/UseTruthForm/core/releases/tag/v0.1.0-beta.26">v0.1.0-beta.26 release</a>. Every release so far is a beta, marked as a pre-release, so GitHub shows none of them as "Latest": the <a href="https://github.com/UseTruthForm/core/releases">releases page</a> lists them newest first.</p>
+        <p>Download the archive for your platform and <code>SHA256SUMS</code> from the <a href="https://github.com/UseTruthForm/core/releases/tag/v0.1.0-beta.27">v0.1.0-beta.27 release</a>. Every release so far is a beta, marked as a pre-release, so GitHub shows none of them as "Latest": the <a href="https://github.com/UseTruthForm/core/releases">releases page</a> lists them newest first.</p>
         <p>For Linux on amd64, check the archive, check that GitHub Actions built it from this repository, unpack it and confirm the build. File names carry the version without its leading <code>v</code>.</p>
 <pre class="codeblock" tabindex="0"><code>sha256sum -c SHA256SUMS --ignore-missing
-gh attestation verify truthform_0.1.0-beta.26_linux_amd64.tar.gz --repo UseTruthForm/core
-tar -xzf truthform_0.1.0-beta.26_linux_amd64.tar.gz
-./truthform_0.1.0-beta.26_linux_amd64/truthform version</code></pre>
-        <p>The checksum shows the file arrived intact; the attestation shows which workflow run built it, from which commit. The capture-only edition's files end <code>_capture-only</code>, as in <code>truthform_0.1.0-beta.26_linux_amd64_capture-only.tar.gz</code>.</p>
+gh attestation verify truthform_0.1.0-beta.27_linux_amd64.tar.gz --repo UseTruthForm/core
+tar -xzf truthform_0.1.0-beta.27_linux_amd64.tar.gz
+./truthform_0.1.0-beta.27_linux_amd64/truthform version</code></pre>
+        <p>The checksum shows the file arrived intact; the attestation shows which workflow run built it, from which commit. The capture-only edition's files end <code>_capture-only</code>, as in <code>truthform_0.1.0-beta.27_linux_amd64_capture-only.tar.gz</code>.</p>
         <p>To build from source instead, with the Go version <code>go.mod</code> names:</p>
 <pre class="codeblock" tabindex="0"><code>go install github.com/usetruthform/core/cmd/truthform@latest</code></pre>
-        <p>A binary built this way from v0.1.0-beta.26 reports its version as <code>dev (unknown commit)</code>, because only the release build stamps it; <code>go version -m $(which truthform)</code> names the module version it was built from. Releases after beta.26 name their version either way.</p>
+        <p>A binary built this way names the module version it was built from, as in <code>truthform v0.1.0-beta.27 (unknown commit)</code>. The commit is unknown because Go builds a module download without its git history; the release archives name it.</p>
         <p>Then put <code>truthform</code> (<code>truthform.exe</code> on Windows) on your <code>PATH</code>. <code>truthform version</code> names the version, commit and edition, so any binary can be traced to its build.</p>
 
         <div class="table-wrap">
