@@ -65,7 +65,7 @@
           <li><a href="#how">How it works</a></li>
           <li><a href="#another-cloud">Another cloud</a></li>
           <li><a href="#features">Features</a></li>
-          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#roadmap">What comes next</a></li>
           <li class="nav-keep"><a href="/docs/">Docs</a></li>
           <li><a href="https://github.com/UseTruthForm/core">GitHub</a></li>
           <li><a class="nav-cta" href="#download">Download</a></li>
@@ -80,7 +80,7 @@
         <div class="hero-copy">
           <p class="eyebrow">Reverse infrastructure-as-code</p>
           <h1 id="hero-title"><span class="h1-line">Capture what you run,</span> <span class="h1-line accent">deploy what you captured.</span></h1>
-          <p class="lede">TruthForm reads your live systems through each platform's own APIs and writes a normalised snapshot you can review, diff and redeploy. The running system is the source of truth, so there is no state file to manage. And because a snapshot is the system written down, it can be rewritten: an Azure snapshot translates, offline, into AWS or Google Cloud snapshots that restore the same way.</p>
+          <p class="lede">TruthForm reads your live systems through each platform's own APIs and writes a normalised snapshot you can review, diff and redeploy. The running system is the source of truth, so you have no state file to manage. And because a snapshot is the system written down, it can be rewritten: an Azure snapshot translates, offline, into AWS or Google Cloud snapshots that restore the same way.</p>
           <div class="actions">
             <a class="btn btn-primary" href="https://github.com/UseTruthForm/core/releases/tag/v0.1.0-beta.28">Download v0.1.0-beta.28</a>
             <a class="btn btn-ghost" href="/docs/">Read the docs</a>
@@ -93,7 +93,7 @@
           <pre class="tree" tabindex="0" aria-label="Example snapshot directory layout"><code><span class="c-dir">snap/</span>
 ├── REPORT.md       <span class="c-com"># what is incomplete, first</span>
 ├── snapshot.yaml   <span class="c-com"># platform, policy, digest</span>
-├── coverage.yaml   <span class="c-com"># what was skipped, and why</span>
+├── coverage.yaml   <span class="c-com"># what TruthForm skipped and why</span>
 ├── <span class="c-dir">schemas/</span>        <span class="c-com"># every captured type's fields</span>
 └── <span class="c-dir">objects/</span>
     ├── apps/v1/Deployment/shop/shop-api.yaml
@@ -116,7 +116,7 @@
           </div>
           <div class="compare-col compare-col-us">
             <h3>TruthForm</h3>
-            <p>Run things however you already do. TruthForm reads what is actually there and writes it down as a snapshot you can restore, diff and review. One binary that runs inside your own environment with your own credentials, with no Terraform or Pulumi dependency.</p>
+            <p>Run things however you already do. TruthForm reads the live configuration and writes it down as a snapshot you can restore, diff and review. One binary that runs inside your own environment with your own credentials, with no Terraform or Pulumi dependency.</p>
           </div>
         </div>
       </div>
@@ -177,7 +177,7 @@
           </li>
           <li class="feature">
             <h3>It tells you what it did not do</h3>
-            <p>Every snapshot opens with <code>REPORT.md</code>, and the first thing in it is what is incomplete. A type it was refused is reported as denied, never as empty, and a run that missed anything ends with exit code 3, so a partial result never passes for a whole one.</p>
+            <p>Every snapshot opens with <code>REPORT.md</code>, and the first thing in it is what is incomplete. If the API denies access to a type, TruthForm reports it as denied, never as empty, and a run that missed anything ends with exit code 3, so a partial result never passes for a whole one.</p>
           </li>
           <li class="feature">
             <h3>Infrastructure you can review</h3>
@@ -185,7 +185,7 @@
           </li>
           <li class="feature">
             <h3>Look before it writes</h3>
-            <p><code>--dry-run</code> checks a restore into AWS, Google Cloud, GitHub or Cloudflare against the target first. On Kubernetes, <code>plan rebuild</code> says what a restore needs. A restore that would quietly do the wrong thing is refused before anything is written.</p>
+            <p><code>--dry-run</code> checks a restore into AWS, Google Cloud, GitHub or Cloudflare against the target first. On Kubernetes, <code>plan rebuild</code> says what a restore needs. If those checks rule out a safe restore, TruthForm stops before the first write.</p>
           </li>
           <li class="feature">
             <h3>Try it on a laptop</h3>
@@ -193,7 +193,7 @@
           </li>
           <li class="feature">
             <h3>No secret written down</h3>
-            <p>A snapshot holds a Secret's key names, never its values, so it can be committed and shared. A Kubernetes restore reads the values live, from the source cluster or from where they are kept, such as 1Password or Key Vault.</p>
+            <p>A snapshot holds a Secret's key names, never its values, so you can commit and share it. A Kubernetes restore reads the values live, from the source cluster or from where they are kept, such as 1Password or Key Vault.</p>
           </li>
           <li class="feature">
             <h3>At home in scripts and agents</h3>
@@ -206,7 +206,7 @@
     <section class="section section-alt" id="another-cloud" aria-labelledby="cloud-title">
       <div class="wrap">
         <h2 id="cloud-title" class="section-title">Azure to AWS or Google Cloud, offline</h2>
-        <p class="section-intro"><code>truthform translate</code> reads an Azure snapshot and a short map you write, and writes a snapshot for the other cloud. It makes no request, so nothing is touched while you read the result, and <code>plan</code>, <code>restore</code> and <code>diff</code> take what it writes as they take any snapshot. It does not guess: every Azure object ends in a stated outcome, and the target is never more open than the source.</p>
+        <p class="section-intro"><code>truthform translate</code> reads an Azure snapshot and a short map you write, and writes a snapshot for the other cloud. It makes no request, so nothing changes while you read the result, and <code>plan</code>, <code>restore</code> and <code>diff</code> take what it writes as they take any snapshot. It does not guess: every Azure object ends in a stated outcome, and the target is never more open than the source.</p>
 
         <figure class="terminal">
           <div class="terminal-label">Azure to AWS</div>
@@ -221,21 +221,21 @@
 <span class="c-com"># Then restore it, and diff it, like any snapshot</span>
 <span class="c-prompt">$</span> truthform restore --platform aws --region eu-west-1 \
     --from moved/aws</code></pre>
-          <figcaption>The map says which destination each service goes to (SQS and SNS, Pub/Sub, or RabbitMQ in the cluster, for example), the region, and what Azure cannot say, such as a node pool's instance type. It has no defaults: a choice it leaves out is refused, naming the key.</figcaption>
+          <figcaption>The map says which destination each service goes to (SQS and SNS, Pub/Sub, or RabbitMQ in the cluster, for example), the region, and what Azure cannot say, such as a node pool's instance type. It has no defaults: TruthForm refuses incomplete maps and names the missing key.</figcaption>
         </figure>
 
         <ul class="features">
           <li class="feature">
             <h3>What it translates</h3>
-            <p>Service Bus, virtual networks and their routing (route tables, NAT, peerings), network and application security groups, flow logs, private endpoints, DNS zones, blob containers, Key Vault secrets, container registries, AKS clusters, the configuration of PostgreSQL and Azure SQL servers, and workload identity. Every other type is reported as not looked at.</p>
+            <p>Service Bus, virtual networks and their routing (route tables, NAT, peerings), network and application security groups, flow logs, private endpoints, DNS zones, blob containers, Key Vault secrets, container registries, AKS clusters, the configuration of PostgreSQL and Azure SQL servers, and workload identity. TruthForm marks every other type as not looked at.</p>
           </li>
           <li class="feature">
             <h3>Every object accounted for</h3>
-            <p>Each Azure object is mapped, mapped with losses, refused or not looked at, and <code>translation.yaml</code> says which and why. The run fails when anything is refused, not looked at or less protected than the source, so a partial translation never reads as a finished one.</p>
+            <p>Each Azure object has one outcome: mapped, mapped with losses, refused or not looked at, and <code>translation.yaml</code> says which and why. The run fails when TruthForm refuses an object, skips its assessment or reduces its protection, so a partial translation never reads as a finished one.</p>
           </li>
           <li class="feature">
             <h3>Never more open than the source</h3>
-            <p>A translation may let through less than Azure did, never more. Azure's network security groups decide by priority, the first match winning; AWS security groups only allow. Each allow is written with every deny before it taken out, and what cannot be written exactly is narrowed or dropped, and named.</p>
+            <p>A translation may let through less than Azure did, never more. Azure's network security groups decide by priority, the first match winning; AWS security groups only allow. TruthForm subtracts all earlier denies from each allow. It narrows or drops any rule it cannot express exactly and names that rule.</p>
           </li>
           <li class="feature">
             <h3>Evidence for an audit</h3>
@@ -243,7 +243,7 @@
           </li>
           <li class="feature">
             <h3>Identity, narrowed to the object</h3>
-            <p>A pod that reached a queue, a blob, a secret or an image through its managed identity reaches the translated one, and nothing else: an IAM role for EKS Pod Identity, or a service account on GKE. A grant wider than one object is narrowed to the objects by name. Control-plane roles, custom roles and grants to people are refused.</p>
+            <p>A pod that reached a queue, a blob, a secret or an image through its managed identity reaches the translated one, and nothing else: an IAM role for EKS Pod Identity, or a service account on GKE. TruthForm limits broader grants to the named objects. It refuses control-plane roles, custom roles and grants to people.</p>
           </li>
           <li class="feature">
             <h3>Your Git repository too</h3>
@@ -251,7 +251,7 @@
           </li>
           <li class="feature">
             <h3>A dry run against the target</h3>
-            <p><code>restore --dry-run</code> on AWS and Google Cloud reads the target and lists each write. It also finds what would refuse one: a bucket name someone else holds, a role or service account that does not exist, an API not enabled. What it could not check is printed as <code>NOT CHECKED</code>.</p>
+            <p><code>restore --dry-run</code> on AWS and Google Cloud reads the target and lists each write. It also finds what would refuse one: a bucket name someone else holds, a role or service account that does not exist, an API not enabled. For anything it cannot verify, it prints <code>NOT CHECKED</code>.</p>
           </li>
           <li class="feature">
             <h3>Skills for what is left to people</h3>
@@ -261,7 +261,7 @@
 
         <div class="drill">
           <h3>Where it stands</h3>
-          <p>Translations are restored into simulated AWS and Google Cloud APIs, and every object is built through the CloudFormation registry or checked against Google's Discovery documents. The dry run has been run read-only against a test AWS account and a test Google Cloud project, with translations of about 1,400 and 1,100 objects: it wrote nothing, caught the two cluster roles the test map made up as missing on AWS, found three APIs not enabled on Google Cloud, and found every bucket name free. <strong>No translation has yet been restored into a real AWS or Google Cloud account.</strong> Azure is the only source so far.</p>
+          <p>We restore translations into simulated AWS and Google Cloud APIs, and every object is built through the CloudFormation registry or checked against Google's Discovery documents. We tested the dry run with read-only access to a test AWS account and a test Google Cloud project, with translations of about 1,400 and 1,100 objects: it wrote nothing, caught the two cluster roles the test map made up as missing on AWS, found three APIs not enabled on Google Cloud, and found every bucket name free. <strong>We have not yet restored a translation into a real AWS or Google Cloud account.</strong> Azure is the only source so far.</p>
         </div>
       </div>
     </section>
@@ -269,7 +269,7 @@
     <section class="section" id="features" aria-labelledby="features-title">
       <div class="wrap">
         <h2 id="features-title" class="section-title">What works today</h2>
-        <p class="section-intro">In beta. Everything below is built, and the proof for each platform is listed underneath, including where it is still simulated.</p>
+        <p class="section-intro">In beta. Everything below is built, and we list the proof for each platform underneath, including where it is still simulated.</p>
         <ul class="features">
           <li class="feature">
             <h3>Six platforms, read from their own schemas</h3>
@@ -281,7 +281,7 @@
           </li>
           <li class="feature">
             <h3>Redeployable, not a dump</h3>
-            <p>What the platform set itself, such as generated IDs, status and timestamps, is kept apart from what you configured and never sent back. References such as a subnet's VPC, a role's ARN or a principal ID are remapped to whatever the target creates.</p>
+            <p>What the platform set itself, such as generated IDs, status and timestamps, is kept apart from what you configured and never sent back. TruthForm remaps references such as a subnet's VPC, a role's ARN or a principal ID to whatever the target creates.</p>
           </li>
           <li class="feature">
             <h3>Deterministic output</h3>
@@ -293,27 +293,27 @@
           </li>
           <li class="feature">
             <h3>Secrets stay out</h3>
-            <p>Secret values, keys the platform never returns, and webhook URLs that are themselves credentials are named, not written. So is a credential left as plain configuration in Kubernetes, in an <code>env</code> list or a ConfigMap, and the report tells you to move it into a Secret. Values are supplied at restore time.</p>
+            <p>TruthForm records names only for secrets, keys the platform never returns, and webhook URLs that double as credentials. It does the same for a credential left as plain configuration in Kubernetes, in an <code>env</code> list or a ConfigMap, and the report tells you to move it into a Secret. You supply values at restore time.</p>
           </li>
           <li class="feature">
             <h3>Restore that fails loudly</h3>
-            <p>Dependency order, in parallel on AWS, Azure and Google Cloud. On the clouds and SaaS it creates only what is missing; <code>--update</code> brings drift back in line and never replaces a resource. Anything not applied is reported.</p>
+            <p>Dependency order, in parallel on AWS, Azure and Google Cloud. On the clouds and SaaS it creates only what is missing; <code>--update</code> brings drift back in line and never replaces a resource. TruthForm reports anything it could not apply.</p>
           </li>
           <li class="feature">
             <h3>A plan for what a snapshot cannot hold</h3>
-            <p>A cluster rebuilt from a snapshot also needs what is not in it. <code>truthform plan rebuild</code> lists that in the order to act on it: what to install first, the APIs that must be served, the Secrets a person keeps a copy of, the ones a store supplies, and the hosts to point at the new cluster. It reads only the snapshot.</p>
+            <p>A cluster rebuilt from a snapshot also needs what is not in it. <code>truthform plan rebuild</code> lists that in the order to act on it: what to install first, the APIs the cluster must serve, the Secrets a person keeps a copy of, the ones a store supplies, and the hosts to point at the new cluster. It reads only the snapshot.</p>
           </li>
           <li class="feature">
             <h3>Secrets read from where they live</h3>
-            <p>A secret sources file says where each Secret's copy is: 1Password, Azure Key Vault, an environment variable, a file, or a command. It holds references, never values, so it can sit in a repository. <code>plan secrets --check --resolve</code> proves every source answers before a rebuild needs it, and a read that gives nothing is refused, so a lapsed sign-in never restores an empty password.</p>
+            <p>A secret sources file says where each Secret's copy is: 1Password, Azure Key Vault, an environment variable, a file, or a command. It holds references, never values, so it can sit in a repository. <code>plan secrets --check --resolve</code> proves every source answers before a rebuild needs it, and it rejects empty reads, so a lapsed sign-in never restores an empty password.</p>
           </li>
           <li class="feature">
             <h3>Restore a part, held</h3>
-            <p>A scope file picks namespaces, Helm releases and labels, and <code>hold</code> restores what it picks with nothing running. A restore is refused, with nothing written, when a GitOps source brought beside a hold would start what is held (unless it is held too, or accepted by name), or when an admission webhook that fails closed would call a Service that will not answer.</p>
+            <p>A scope file picks namespaces, Helm releases and labels, and <code>hold</code> restores what it picks with nothing running. TruthForm refuses the restore before writing anything, when a GitOps source brought beside a hold would start what is held (unless it is held too, or accepted by name), or when an admission webhook that fails closed would call a Service that will not answer.</p>
           </li>
           <li class="feature">
             <h3>Into another environment</h3>
-            <p>On Kubernetes, <code>--leave-out</code> keeps the new cluster from syncing the source's GitOps path, and <code>--rename</code> points every secret store reference at the new environment's stores. A reference no rename reaches refuses the restore, so a copy never quietly reads production's vault.</p>
+            <p>On Kubernetes, <code>--leave-out</code> keeps the new cluster from syncing the source's GitOps path, and <code>--rename</code> points every secret store reference at the new environment's stores. If a reference has no matching rename, TruthForm stops the restore before the copy can read production's vault.</p>
           </li>
           <li class="feature">
             <h3>Diff for pipelines</h3>
@@ -321,7 +321,7 @@
           </li>
           <li class="feature">
             <h3>A whole environment at once</h3>
-            <p>One config lists clusters, AWS regions, Azure subscriptions, GCP projects, GitHub organisations and Cloudflare accounts. They are captured in parallel, and one unreachable target does not stop the rest.</p>
+            <p>One config lists clusters, AWS regions, Azure subscriptions, GCP projects, GitHub organisations and Cloudflare accounts. TruthForm captures them in parallel, and one unreachable target does not stop the rest.</p>
           </li>
           <li class="feature">
             <h3>The estate as a graph</h3>
@@ -329,7 +329,7 @@
           </li>
           <li class="feature">
             <h3>Built for agents too</h3>
-            <p><code>truthform mcp</code> tells an AI agent every field of a resource type, captures and diffs, says what access to grant and what a grant can read, and serves the translation skills. No tool can change your systems, and there is deliberately no restore tool.</p>
+            <p><code>truthform mcp</code> tells an AI agent every field of a resource type, captures and diffs, says what access to grant and what a grant can read, and serves the translation skills. No tool can change your systems, and we deliberately left out restore.</p>
           </li>
         </ul>
 
@@ -346,7 +346,7 @@
             <li><strong>Cloudflare</strong><span>Real read-only captures of an account's zones and DNS records, signed in through the browser. Restore is proven against a simulated API built from Cloudflare's own OpenAPI description.</span></li>
           </ul>
           <ul class="stats" aria-label="Measured on the drills, October 2026">
-            <li><span class="stat">4m33s → 135s</span>The AWS drill's restore of 17 resources, one at a time and then in parallel along the dependency graph.</li>
+            <li><span class="stat">4m33s to 135s</span>The AWS drill's restore of 17 resources, one at a time and then in parallel along the dependency graph.</li>
             <li><span class="stat">1,498 types, 4m52s</span>A full read-only capture of one AWS region. Two consecutive runs were byte-identical.</li>
             <li><span class="stat">29s</span>Four sandboxes (Kubernetes, AWS, Azure, Google Cloud) captured from one config, complete.</li>
           </ul>
@@ -357,7 +357,7 @@
 
     <section class="section section-alt" id="roadmap" aria-labelledby="roadmap-title">
       <div class="wrap">
-        <h2 id="roadmap-title" class="section-title">Roadmap</h2>
+        <h2 id="roadmap-title" class="section-title">What comes next</h2>
         <p class="section-intro">Planned, not built.</p>
         <ul class="roadmap">
           <li><span class="badge badge-plan">Planned</span><div><h3>More SaaS providers</h3><p>Okta, Datadog and others, on the same OpenAPI-driven engine as GitHub and Cloudflare.</p></div></li>
@@ -376,7 +376,7 @@
       <div class="wrap">
         <div class="follow">
           <h2 id="download-title">Download</h2>
-          <p>TruthForm is in beta. It is one binary, under the Apache License 2.0, that you run inside your own environment with your own credentials. There is no TruthForm service behind it, so your configuration stays with you.</p>
+          <p>TruthForm is in beta. It is one binary, under the Apache License 2.0, that you run inside your own environment with your own credentials. It runs without a TruthForm service, so your configuration stays with you.</p>
           <p>The current release is <a href="https://github.com/UseTruthForm/core/releases/tag/v0.1.0-beta.28">v0.1.0-beta.28</a>: Linux, macOS and Windows, each for amd64 and arm64, in a full and a capture-only edition, with a <code>SHA256SUMS</code> file and signed build provenance. <a href="/docs/getting-started/#install">Getting started</a> shows how to check a download and how to build from source. The source and every release are on <a href="https://github.com/UseTruthForm/core">GitHub</a>.</p>
           <p class="contact">To try it or ask about it, write to <a href="mailto:admin@sallux.dev">admin@sallux.dev</a>.</p>
         </div>
