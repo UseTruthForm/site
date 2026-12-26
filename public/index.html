@@ -89,7 +89,7 @@
         </div>
 
         <figure class="snapshot-card">
-          <div class="card-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="terminal-label">Kubernetes snapshot</div>
           <pre class="tree" tabindex="0" aria-label="Example snapshot directory layout"><code><span class="c-dir">snap/</span>
 ├── REPORT.md       <span class="c-com"># what is incomplete, first</span>
 ├── snapshot.yaml   <span class="c-com"># platform, policy, digest</span>
@@ -127,24 +127,21 @@
         <h2 id="how-title" class="section-title">How it works</h2>
         <ol class="steps">
           <li class="step">
-            <span class="step-num" aria-hidden="true">1</span>
             <h3>Capture</h3>
             <p>Ask the platform which types exist, from its own published schemas, and read every resource. Custom and newly added types need no TruthForm code first.</p>
           </li>
           <li class="step">
-            <span class="step-num" aria-hidden="true">2</span>
             <h3>Snapshot</h3>
             <p>Strip what the platform generated, turn IDs into references, and write one YAML file per resource, plus a report of everything left out and why.</p>
           </li>
           <li class="step">
-            <span class="step-num" aria-hidden="true">3</span>
             <h3>Restore or diff</h3>
             <p>Recreate what is missing, in dependency order, into the same place or another one. Or compare the snapshot with what is live and see exactly what changed.</p>
           </li>
         </ol>
 
         <figure class="terminal">
-          <div class="card-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="terminal-label">Cluster recovery</div>
           <pre tabindex="0" aria-label="Example TruthForm command-line session"><code><span class="c-com"># Capture a cluster into a snapshot</span>
 <span class="c-prompt">$</span> truthform capture --context prod \
     --out ./snap
@@ -212,7 +209,7 @@
         <p class="section-intro"><code>truthform translate</code> reads an Azure snapshot and a short map you write, and writes a snapshot for the other cloud. It makes no request, so nothing is touched while you read the result, and <code>plan</code>, <code>restore</code> and <code>diff</code> take what it writes as they take any snapshot. It does not guess: every Azure object ends in a stated outcome, and the target is never more open than the source.</p>
 
         <figure class="terminal">
-          <div class="card-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="terminal-label">Azure to AWS</div>
           <pre tabindex="0" aria-label="Example translation session"><code><span class="c-com"># Rewrite the Azure snapshot for AWS; no login, no request</span>
 <span class="c-prompt">$</span> truthform translate --from snap/azure \
     --map map.yaml --out moved/
